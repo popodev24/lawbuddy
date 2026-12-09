@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LawBuddy — Know Your Rights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="lb-root">
+
+    <!-- HEADER -->
+    <header class="lb-header">
+      <div class="lb-logo">Law<span>Buddy</span> ⚖</div>
+      <nav class="lb-nav">
+        <button class="lb-nav-btn active" onclick="showView('home')" id="nav-home">Know My Rights</button>
+        <button class="lb-nav-btn" onclick="showView('lawyers')" id="nav-lawyers">Find a Lawyer</button>
+        <button class="lb-nav-btn" onclick="showView('about')" id="nav-about">About</button>
+      </nav>
+      <button class="lb-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    </header>
+
+    <div class="lb-content">
+
+      <!-- ══════════════ HOME VIEW ══════════════ -->
+      <div class="lb-view active" id="view-home">
+        <div class="lb-hero">
+          <div class="lb-scales-icon">⚖️</div>
+          <h1>Know Your Rights</h1>
+          <p>Describe your situation and LawBuddy will identify the South African laws and legal rights that protect you — instantly, for free.</p>
+
+          <div class="lb-grievance-box">
+            <label class="lb-field-label">What area does your issue fall under?</label>
+            <div class="lb-category-pills" id="category-pills">
+              <button class="lb-pill" onclick="selectCategory(this,'Labour & Employment')">Labour & Employment</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Consumer Rights')">Consumer Rights</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Tenant & Housing')">Tenant & Housing</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Police & Criminal')">Police & Criminal</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Discrimination')">Discrimination</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Family Law')">Family Law</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Debt & Credit')">Debt & Credit</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Privacy & Data')">Privacy & Data</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Healthcare Rights')">Healthcare Rights</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Education Rights')">Education Rights</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Immigration')">Immigration</button>
+              <button class="lb-pill" onclick="selectCategory(this,'Other')">Other</button>
+            </div>
+
+            <label class="lb-field-label" style="margin-top:16px;">Describe your grievance in detail</label>
+            <textarea id="lb-grievance-input" rows="6"
+              placeholder="E.g. My employer fired me without giving notice and is refusing to pay my last month's salary. I worked there for 3 years and was never given a written contract..."></textarea>
+
+            <div class="lb-char-count"><span id="char-count">0</span> characters</div>
+
+            <button class="lb-btn-primary" onclick="analyzeGrievance()" id="lb-analyze-btn">
+              Analyse My Situation →
+            </button>
+
+            <p class="disclaimer">
+              ⚠ LawBuddy provides legal <strong>information</strong>, not legal <strong>advice</strong>.
+              For serious matters, always consult a qualified South African attorney.
+            </p>
+          </div>
+
+          <!-- Stats bar -->
+          <div class="lb-stats-bar">
+            <div class="lb-stat"><span class="lb-stat-num">200+</span><span class="lb-stat-label">Laws covered</span></div>
+            <div class="lb-stat"><span class="lb-stat-num">100%</span><span class="lb-stat-label">Free forever</span></div>
+            <div class="lb-stat"><span class="lb-stat-num">SA</span><span class="lb-stat-label">South African law</span></div>
+            <div class="lb-stat"><span class="lb-stat-num">Claude AI</span><span class="lb-stat-label">Powered by</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════ LOADING VIEW ══════════════ -->
+      <div class="lb-view" id="view-loading">
+        <div class="lb-loading">
+          <div class="lb-spinner"></div>
+          <p id="lb-loading-text">Reviewing applicable legislation...</p>
+          <p class="lb-loading-sub">This usually takes 5–10 seconds</p>
+        </div>
+      </div>
+
+      <!-- ══════════════ RESULTS VIEW ══════════════ -->
+      <div class="lb-view" id="view-results">
+        <div class="lb-result-header">
+          <button class="lb-back-btn" onclick="showView('home')">← New Analysis</button>
+          <div class="lb-result-title">Your Legal Analysis</div>
+          <button class="lb-share-btn" onclick="shareResults()">Share ↗</button>
+        </div>
+        <div id="lb-results-content"></div>
+      </div>
+
+      <!-- ══════════════ LAWYERS VIEW ══════════════ -->
+      <div class="lb-view" id="view-lawyers">
+        <div class="lb-section-header">
+          <h2>Find a Lawyer</h2>
+          <p>Connect with verified South African attorneys. All partners offer a <strong>free initial consultation</strong> for LawBuddy users.</p>
+        </div>
+
+        <div class="lb-filter-row" id="lawyer-filters">
+          <button class="lb-pill selected" onclick="filterLawyers(this,'All')">All Areas</button>
+          <button class="lb-pill" onclick="filterLawyers(this,'Labour')">Labour</button>
+          <button class="lb-pill" onclick="filterLawyers(this,'Consumer')">Consumer</button>
+          <button class="lb-pill" onclick="filterLawyers(this,'Tenant')">Tenant</button>
+          <button class="lb-pill" onclick="filterLawyers(this,'Criminal')">Criminal</button>
+          <button class="lb-pill" onclick="filterLawyers(this,'Family')">Family</button>
+          <button class="lb-pill" onclick="filterLawyers(this,'Debt')">Debt</button>
+        </div>
+
+        <div class="lb-lawyers-grid" id="lb-lawyers-grid"></div>
+
+        <div class="lb-partner-cta">
+          <h3>Are you a lawyer?</h3>
+          <p>Join the LawBuddy partner network. Receive warm, qualified leads from people who already know their rights and are ready to act.</p>
+          <button class="lb-btn-outline gold" onclick="openPartnerModal()">Apply to Partner →</button>
+        </div>
+      </div>
+
+      <!-- ══════════════ ABOUT VIEW ══════════════ -->
+      <div class="lb-view" id="view-about">
+        <div class="lb-about">
+          <div class="lb-about-hero">
+            <div style="font-size:56px; margin-bottom:16px;">⚖️</div>
+            <h2>About LawBuddy</h2>
+            <p>Built for South Africans who deserve to know their rights — regardless of income or education level.</p>
+          </div>
+          <div class="lb-about-grid">
+            <div class="lb-about-card">
+              <div class="lb-about-icon">🛡️</div>
+              <h4>Our Mission</h4>
+              <p>To make South African law accessible to every person, not just those who can afford a lawyer's hourly rate.</p>
+            </div>
+            <div class="lb-about-card">
+              <div class="lb-about-icon">🤖</div>
+              <h4>How It Works</h4>
+              <p>LawBuddy uses AI trained on South African legislation, the Constitution, and case law to identify your rights instantly.</p>
+            </div>
+            <div class="lb-about-card">
+              <div class="lb-about-icon">🤝</div>
+              <h4>Lawyer Network</h4>
+              <p>We connect you with verified attorneys when your situation needs professional legal representation.</p>
+            </div>
+            <div class="lb-about-card">
+              <div class="lb-about-icon">🔒</div>
+              <h4>Your Privacy</h4>
+              <p>Your grievances are processed securely and are never stored or shared with third parties without your consent.</p>
+            </div>
+          </div>
+          <div class="lb-laws-covered">
+            <h3>Laws &amp; Acts we cover</h3>
+            <div class="lb-laws-grid" id="laws-list"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end lb-content -->
+  </div><!-- end lb-root -->
+
+  <!-- ══════════ CONSULTATION MODAL ══════════ -->
+  <div class="lb-modal-overlay" id="lb-modal" onclick="handleOverlayClick(event)">
+    <div class="lb-modal">
+      <button class="lb-modal-close" onclick="closeModal()">✕</button>
+      <h3 id="modal-lawyer-name">Request Consultation</h3>
+      <p id="modal-lawyer-sub">Fill in your details and the lawyer will contact you within 24 hours.</p>
+      <input type="text"  placeholder="Your full name *"       id="modal-name"    />
+      <input type="tel"   placeholder="Your phone number *"    id="modal-phone"   />
+      <input type="email" placeholder="Your email address *"   id="modal-email"   />
+      <select id="modal-urgency">
+        <option value="">How urgent is your matter?</option>
+        <option>Not urgent — within a week</option>
+        <option>Moderate — within 2–3 days</option>
+        <option>Urgent — within 24 hours</option>
+        <option>Emergency — today</option>
+      </select>
+      <textarea rows="3" placeholder="Brief description of your issue..." id="modal-desc"></textarea>
+      <div class="lb-modal-btns">
+        <button class="lb-btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="lb-btn-primary" style="margin-top:0; flex:1;" onclick="submitLead()">Send Request →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PARTNER MODAL ══════════ -->
+  <div class="lb-modal-overlay" id="lb-partner-modal" onclick="handleOverlayClickPartner(event)">
+    <div class="lb-modal">
+      <button class="lb-modal-close" onclick="closePartnerModal()">✕</button>
+      <h3>Join as a Partner Lawyer</h3>
+      <p>Tell us about yourself and we'll be in touch about joining the LawBuddy attorney network.</p>
+      <input type="text"  placeholder="Full name *"            id="partner-name"     />
+      <input type="email" placeholder="Email address *"        id="partner-email"    />
+      <input type="tel"   placeholder="Phone number"           id="partner-phone"    />
+      <input type="text"  placeholder="Law firm / practice"    id="partner-firm"     />
+      <select id="partner-spec">
+        <option value="">Primary specialisation</option>
+        <option>Labour & Employment</option>
+        <option>Consumer Rights</option>
+        <option>Family Law</option>
+        <option>Criminal Defence</option>
+        <option>Tenant & Property</option>
+        <option>Debt & Credit</option>
+        <option>General Practice</option>
+      </select>
+      <div class="lb-modal-btns">
+        <button class="lb-btn-ghost" onclick="closePartnerModal()">Cancel</button>
+        <button class="lb-btn-primary" style="margin-top:0; flex:1;" onclick="submitPartner()">Apply →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="lb-toast" id="lb-toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
