@@ -391,26 +391,72 @@ function openPartnerModal() { document.getElementById("lb-partner-modal").classL
 function closePartnerModal() { document.getElementById("lb-partner-modal").classList.remove("open"); }
 function handleOverlayClickPartner(e) { if (e.target.id === "lb-partner-modal") closePartnerModal(); }
 
-function submitLead() {
+// Leads and partner applications are delivered to the LawBuddy team via Formspree
+const FORMSPREE_URL = "https://formspree.io/f/xpprqwoj";
+let isSubmitting = false;
+
+async function sendToFormspree(payload) {
+  const resp = await fetch(FORMSPREE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!resp.ok) throw new Error("Submission failed");
+}
+
+async function submitLead() {
+  if (isSubmitting) return;
   const name  = document.getElementById("modal-name").value.trim();
   const phone = document.getElementById("modal-phone").value.trim();
   const email = document.getElementById("modal-email").value.trim();
   if (!name || !phone || !email) { showToast("⚠ Please fill in your name, phone, and email."); return; }
-  // TODO: connect to Formspree or backend to actually send this lead to the lawyer
-  console.log("Lead:", { lawyer: currentLawyerName, name, phone, email });
-  closeModal();
-  ["modal-name","modal-phone","modal-email","modal-desc"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("modal-urgency").value = "";
-  showToast(`✓ Request sent to ${currentLawyerName}. They will contact you within 24 hours.`);
+
+  isSubmitting = true;
+  try {
+    await sendToFormspree({
+      _subject: `LawBuddy consultation request: ${currentLawyerName}`,
+      type: "consultation_request",
+      lawyer: currentLawyerName,
+      name,
+      phone,
+      email,
+      urgency: document.getElementById("modal-urgency").value,
+      description: document.getElementById("modal-desc").value.trim()
+    });
+    closeModal();
+    ["modal-name","modal-phone","modal-email","modal-desc"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("modal-urgency").value = "";
+    showToast("✓ Request received. The LawBuddy team will be in touch.");
+  } catch (e) {
+    console.error("Lead submit error:", e);
+    showToast("❌ Could not send your request. Please check your connection and try again.");
+  } finally {
+    isSubmitting = false;
+  }
 }
 
-function submitPartner() {
+async function submitPartner() {
+  if (isSubmitting) return;
   const name  = document.getElementById("partner-name").value.trim();
   const email = document.getElementById("partner-email").value.trim();
   if (!name || !email) { showToast("⚠ Please enter your name and email."); return; }
-  console.log("Partner:", { name, email });
-  closePartnerModal();
-  showToast("✓ Application received! We will be in touch within 2 business days.");
+
+  isSubmitting = true;
+  try {
+    await sendToFormspree({
+      _subject: "LawBuddy partner application",
+      type: "partner_application",
+      name,
+      email
+    });
+    closePartnerModal();
+    showToast("✓ Application received! We will be in touch within 2 business days.");
+  } catch (e) {
+    console.error("Partner submit error:", e);
+    showToast("❌ Could not send your application. Please try again.");
+  } finally {
+    isSubmitting = false;
+  }
 }
 
 // ═══════════════════════════════════════
