@@ -31,7 +31,8 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         model: process.env.OPENROUTER_MODEL || DEFAULT_MODEL,
-        max_tokens: 1500,
+        max_tokens: 6000,
+        reasoning: { effort: "low" },
         messages
       })
     });
@@ -42,3 +43,4 @@ module.exports = async function handler(req, res) {
     return res.status(502).json({ error: { message: "Could not reach the AI service. Please try again." } });
   }
 };
+
