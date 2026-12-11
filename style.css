@@ -589,3 +589,12 @@ textarea#lb-grievance-input::placeholder { color: var(--muted); }
   .lb-header { padding: 0 14px; }
   .lb-content { padding: 0 14px 60px; }
 }
+/* ---- Mobile fixes: long statute badges and results layout ---- */
+html, body { overflow-x: hidden; }
+.lb-analysis-card { min-width: 0; overflow-wrap: anywhere; }
+.lb-badge { white-space: normal; word-break: break-word; max-width: 100%; }
+@media (max-width: 700px) {
+  .lb-rights-list li { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .lb-rights-list li > div { min-width: 0; width: 100%; }
+  .lb-step { flex-wrap: wrap; }
+}
