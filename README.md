@@ -1,60 +1,44 @@
-# Horizon AI 🚀
+﻿# LawBuddy (MzansiLaw)
 
-Official website for **Horizon AI** — a multi-domain AI innovation company building intelligent, practical, and accessible AI-driven solutions.
+An AI-powered legal assistance and lawyer discovery platform that helps ordinary South Africans understand their legal situation and find a lawyer. Built under Horizon AI Africa.
 
-## 🌐 Live Preview
+**Live demo:** PASTE-YOUR-VERCEL-LINK-HERE
 
-Deploy via GitHub Pages, Netlify, or Vercel.
+## What it does
+Users describe their legal problem in everyday language. The AI analyses it and returns structured information to help them understand their options. They can then browse lawyers and request a consultation.
 
-## 📁 Project Structure
+## Features
+- AI analysis of legal grievances written in plain language
+- Identifies relevant South African legislation and constitutional rights
+- Legal severity assessment
+- Recommended action steps
+- Relevant institutions and legal bodies
+- Legal deadlines and prescription-period information
+- Lawyer directory with practice-area filtering
+- Consultation request form
+- Lawyer partnership application form
 
-```
-horizon-ai/
-├── index.html        # Main HTML (semantic, accessible)
-├── horizonai.css     # Mobile-first responsive CSS
-├── horizonai.js      # Animations & interactivity
-├── home.png          # Hero background image
-├── about.png         # About section background
-├── driveguard.png    # DriveGuard service image
-├── plugme.png        # PlugMe service image
-├── sleepdetection.png# GuardVision service image
-└── lawbuddy.png      # LawBuddy service image
-```
+## Tech Stack
+- HTML5, CSS3, vanilla JavaScript (frontend)
+- Node.js with Vercel Serverless Functions (backend)
+- OpenRouter API with Google Gemma 2 9B IT (AI analysis)
+- Formspree (consultation and partnership forms)
+- Vercel (hosting)
 
-## ✨ Features
+## How it works
+1. The user's description is sent to a serverless function, so the API key is never exposed in the browser.
+2. A structured prompt asks the AI model to return its analysis as JSON.
+3. The frontend parses the JSON and renders it as readable sections.
+4. Input validation and error handling cover empty input and failed or malformed AI responses.
 
-- **Fully Mobile Responsive** — hamburger menu, stacked cards, fluid layouts
-- **Particle Network Animation** — live canvas with connecting nodes
-- **Glitch Text Effect** — hero title with CSS glitch animation
-- **Scroll Reveal** — IntersectionObserver-based staggered card reveals
-- **Custom Cursor** — glow cursor that reacts to interactive elements (desktop)
-- **Parallax Hero** — subtle mouse parallax on the hero section
-- **Typing Animation** — hero subtitle types in on load
-- **Active Nav Links** — highlights current section while scrolling
-- **Sticky Header** — glass-morphism effect on scroll
-- **Contact Form** — with animated success state
-- **Preloader** — triple-ring spinner on initial load
-- **Easter Egg** — try the Konami code! ⬆⬆⬇⬇⬅➡⬅➡BA
+## Running locally
+1. Clone the repository
+2. Install the Vercel CLI: `npm i -g vercel`
+3. Create a `.env` file with your OpenRouter API key (use the variable name your serverless function reads)
+4. Run `vercel dev` and open the local URL
 
-## 🛠 Tech Stack
+## Disclaimer
+LawBuddy provides general legal information only. It is not legal advice and does not replace a qualified attorney.
 
-- HTML5 / CSS3 / Vanilla JavaScript
-- Google Fonts: Orbitron + Exo 2
-- IntersectionObserver API
-- Canvas 2D API
-
-## 🚀 Deploy to GitHub Pages
-
-1. Push this repo to GitHub
-2. Go to **Settings → Pages**
-3. Set source to `main` branch, root folder
-4. Your site will be live at `https://<username>.github.io/<repo-name>`
-
-## 👤 Author
-
-**Mpho Mbele** — Founder & CEO, Horizon AI  
-GitHub: [@popodev24](https://github.com/popodev24)
-
----
-
-*Created by Horizon AI © 2026*
+## Author
+Built by popodev24
