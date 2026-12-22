@@ -1,8 +1,8 @@
 // Vercel serverless function: keeps the OpenRouter key on the server.
 // Set OPENROUTER_API_KEY in Vercel -> Settings -> Environment Variables.
-// Optional: set OPENROUTER_MODEL to switch models without touching code.
+// Uses the OpenRouter free router so a retired free model does not break the app.
 
-const DEFAULT_MODEL = "google/gemma-2-9b-it:free";
+const DEFAULT_MODEL = "openrouter/free";
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -30,7 +30,7 @@ module.exports = async function handler(req, res) {
         "X-Title": "LawBuddy SA"
       },
       body: JSON.stringify({
-        model: process.env.OPENROUTER_MODEL || DEFAULT_MODEL,
+        model: DEFAULT_MODEL,
         max_tokens: 6000,
         reasoning: { effort: "low" },
         messages
