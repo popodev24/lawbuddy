@@ -30,8 +30,8 @@ module.exports = async function handler(req, res) {
         "X-Title": "LawBuddy SA"
       },
       body: JSON.stringify({
-        model: DEFAULT_MODEL,
-        max_tokens: 6000,
+        models: ["nvidia/nemotron-3.5-lightning:free", DEFAULT_MODEL],
+        max_tokens: 4000,
         reasoning: { effort: "low" },
         messages
       })

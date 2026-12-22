@@ -205,6 +205,7 @@ Include at least 5 rights. Cite exact Act names and section numbers. South Afric
     if (!resp.ok) {
       const err = await resp.json().catch(() => ({}));
       if (resp.status === 401 || resp.status === 500) throw new Error("The AI service isn't configured correctly right now. Please try again later.");
+      if (resp.status === 504) throw new Error("The AI took too long. Please try again.");
       if (resp.status === 429) throw new Error("Daily free limit reached (200/day). Try again tomorrow.");
       throw new Error(err.error?.message || `API error ${resp.status}`);
     }
