@@ -183,7 +183,7 @@ Respond ONLY with this exact JSON (no markdown, no preamble):
   "needs_lawyer": true or false,
   "lawyer_reason": "Clear reason why or why not"
 }
-Include at least 5 rights. Cite exact Act names and section numbers. South African law only.`;
+Include 3 or 4 rights. Keep every field short. Start your reply with { and end it with }. Cite exact Act names and section numbers. South African law only.`;
 
   try {
     const resp = await fetch("/api/analyse", {

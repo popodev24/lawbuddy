@@ -32,12 +32,13 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         models: ["nvidia/nemotron-3.5-lightning:free", DEFAULT_MODEL],
         max_tokens: 4000,
-        reasoning: { effort: "low" },
+        reasoning: { effort: "none" },
         messages
       })
     });
 
     const data = await r.json().catch(() => ({}));
+    console.log('AI reply:', data.model, data.choices?.[0]?.finish_reason, data.choices?.[0]?.message?.content?.length, data.error?.message);
     return res.status(r.status).json(data);
   } catch (e) {
     return res.status(502).json({ error: { message: "Could not reach the AI service. Please try again." } });
